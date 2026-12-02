@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ograf.ebu.io/v1/specification/json-schemas/graphics/schema.json",
+  "id": "io.github.thommitechnik2.ecotalk.bauchbinde",
+  "version": "1.0",
+  "name": "ecoTalk – Bauchbinde",
+  "description": "Bauchbinde unten links, bündig mit dem Bildrand: roter Balken mit dem zweizeiligen eco-talk-Logo und dem Namen. Ist eine Funktion angegeben, steht sie darunter dunkel auf heller Fläche – ohne Funktion bleibt nur der Balken. Balken und Fläche wachsen aus derselben Naht auseinander. playAction blendet ein, ein weiterer playAction oder stopAction blendet aus. updateAction tauscht den Text auch auf Sendung.",
+  "author": {
+    "name": "ecoTalk"
+  },
+  "main": "graphic.mjs",
+  "supportsRealTime": true,
+  "supportsNonRealTime": false,
+  "stepCount": 1,
+  "renderRequirements": [
+    {
+      "resolution": { "width": { "ideal": 1920 }, "height": { "ideal": 1080 } },
+      "frameRate": { "ideal": 50 }
+    }
+  ],
+  "actionDurations": [
+    { "type": "playAction", "duration": 820 },
+    { "type": "stopAction", "duration": 810 },
+    { "type": "updateAction", "duration": 620 }
+  ],
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "zeile1": {
+        "type": "string",
+        "title": "Name",
+        "description": "Leer: die Bauchbinde bleibt aus.",
+        "gddType": "single-line",
+        "order": 1,
+        "default": "Eveline Kobler"
+      },
+      "zeile2": {
+        "type": "string",
+        "title": "Funktion",
+        "description": "Leer: nur der Balken mit dem Namen, ohne helle Fläche darunter.",
+        "gddType": "single-line",
+        "order": 2,
+        "default": "Zentralpräsident Winterhilfe"
+      }
+    }
+  }
+}

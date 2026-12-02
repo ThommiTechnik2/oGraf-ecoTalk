@@ -1,0 +1,19 @@
+{
+  "gaeste": [
+    { "typ": "angebot", "zeile1": "Ein Angebot der SRG SSR", "zeile2": "" },
+
+    { "typ": "name",    "zeile1": "Eveline Kobler", "zeile2": "", "kategorie": "Moderation" },
+
+    { "typ": "gast",    "zeile1": "Thierry Carrel", "zeile2": "Zentralpräsident Winterhilfe", "kategorie": "Gast" },
+    { "typ": "gast",    "zeile1": "Mattea Meyer",   "zeile2": "Co-Parteipräsidentin SP",      "kategorie": "Gast" },
+
+    { "typ": "abspann", "zeile1": "Abspann", "zeile2": "Redaktion · Regie",
+      "daten": {
+        "leitung": "",
+        "redaktion": "",
+        "regie": "",
+        "datum": "",
+        "url": "srf.ch/ecotalk"
+      } }
+  ]
+}

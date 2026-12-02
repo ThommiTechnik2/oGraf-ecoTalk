@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Prüfbild</title>
+<style>
+  html, body { margin: 0; background: #3a3a3a; }
+  #buehne { position: relative; width: 1920px; height: 1080px;
+            background: linear-gradient(135deg, #4a3030, #2a3a42 60%, #5a4a3a); }
+  #buehne > * { position: absolute; inset: 0; }
+</style>
+<div id="buehne"></div>
+<script type="module">
+const p = new URLSearchParams(location.search)
+const g = p.get('g') || 'bauchbinde'
+const daten = JSON.parse(p.get('d') || '{}')
+const Grafik = (await import(`/grafiken/${g}/graphic.mjs`)).default
+const tag = `pruef-${g}`
+customElements.define(tag, Grafik)
+const el = document.createElement(tag)
+document.getElementById('buehne').appendChild(el)
+const warte = Number(p.get('warte') || 0)
+await el.load({ data: daten })
+await el.playAction({ skipAnimation: warte === 0 })
+if (warte) await new Promise(r => setTimeout(r, warte))
+// Endzustand der Abspannrolle direkt setzen – Screenshots warten nicht auf Zeitgeber
+if (p.get('karte') === '2') el.shadowRoot.querySelector('.rolle').style.transform = 'translateY(-80px)'
+document.title = 'fertig'
+</script>

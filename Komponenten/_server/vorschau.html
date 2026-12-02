@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorschau – ecoTalk Grafiken</title>
+<!--
+  Prüfseite für eine einzelne oGraf-Grafik. Ruft dieselben Methoden auf wie ein Renderer:
+  load() → playAction() / updateAction() → stopAction() → dispose()
+  Die Eingabefelder baut die Seite aus dem «schema» des Manifests.
+
+  Starten:
+    python3 Komponenten/_server/grafik_server.py
+    http://localhost:8797/vorschau            (oder ?grafik=moderation / ?grafik=abspann)
+-->
+<style>
+  :root { --bg: #15181c; --panel: #1f2328; --taste: #2b3037; --taste-hover: #353b43;
+          --text: #e8eaed; --leise: #9aa0a6; --ein: #2f5d3e; --aus: #6b2430; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+           background: var(--panel); border-bottom: 1px solid #000; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header a { color: var(--leise); font-size: 13px; text-decoration: none; padding: 3px 9px;
+             border-radius: 5px; background: var(--taste); }
+  header a.aktiv { background: #2a78be; color: #fff; }
+  main { padding: 20px; display: grid; gap: 16px; justify-items: start; }
+  .buehne { position: relative; width: min(100%, 1280px); aspect-ratio: 16/9; overflow: hidden;
+            border-radius: 6px; background: #c5a98c; }
+  .buehne.karo { background: #3a4a55 repeating-conic-gradient(#2f3b44 0 25%, #3a4a55 0 50%) 0 0 / 48px 48px; }
+  .buehne.schwarz { background: #000; }
+  .buehne > :first-child { position: absolute; inset: 0; }
+  .raster { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .buehne.mit-raster .raster { display: block; }
+  section { background: var(--panel); border-radius: 10px; padding: 14px 16px; width: min(100%, 1280px); }
+  section h2 { margin: 0 0 10px; font-size: 13px; color: var(--leise); font-weight: 600;
+               text-transform: uppercase; letter-spacing: .06em; }
+  .zeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .zeile:last-child { margin-bottom: 0; }
+  label { color: var(--leise); font-size: 13px; min-width: 170px; }
+  input[type=text] { background: #121417; color: var(--text); border: 1px solid #3a4048;
+                     border-radius: 6px; padding: 7px 9px; font: inherit; flex: 1; min-width: 220px; }
+  button { background: var(--taste); color: var(--text); border: 0; border-radius: 6px;
+           padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { background: var(--taste-hover); }
+  button.ein { background: var(--ein); } button.aus { background: var(--aus); }
+  .meldung { color: var(--leise); font-size: 13px; font-family: ui-monospace, monospace; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titel">Vorschau</h1>
+  <a href="?grafik=angebot" data-g="angebot">Angebot</a>
+  <a href="?grafik=bauchbinde" data-g="bauchbinde">Bauchbinde</a>
+  <a href="?grafik=abspann" data-g="abspann">Abspann</a>
+  <span class="meldung" id="status">lädt …</span>
+</header>
+<main>
+  <div class="buehne" id="buehne">
+    <div id="halter"></div>
+    <!-- Messlinien aus den Referenzen -->
+    <svg class="raster" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
+      <g stroke="#00ff9c" stroke-width="1" opacity="0.7" fill="none">
+        <line x1="274" y1="800" x2="274" y2="1040"/>
+        <line x1="0" y1="868" x2="900" y2="868"/><line x1="0" y1="939" x2="900" y2="939"/>
+        <line x1="0" y1="992" x2="900" y2="992"/>
+        <circle cx="192" cy="928.5" r="64"/><circle cx="192" cy="928.5" r="47"/>
+      </g>
+      <g stroke="#ffb400" stroke-width="1" opacity="0.6" stroke-dasharray="6 6">
+        <line x1="0" y1="898" x2="900" y2="898"/><line x1="0" y1="969" x2="900" y2="969"/>
+        <line x1="0" y1="876" x2="1920" y2="876"/><line x1="0" y1="978" x2="1920" y2="978"/>
+      </g>
+    </svg>
+  </div>
+
+  <section>
+    <h2>Daten</h2>
+    <div id="felder"></div>
+  </section>
+
+  <section>
+    <h2>Befehle</h2>
+    <div class="zeile">
+      <button class="ein" id="b-ein">playAction (EIN)</button>
+      <button class="aus" id="b-aus">stopAction (AUS)</button>
+      <button id="b-update">updateAction</button>
+      <label style="min-width:0"><input type="checkbox" id="skip"> skipAnimation</label>
+    </div>
+    <div class="zeile">
+      <label style="min-width:0">Hintergrund</label>
+      <button data-bg="">Studio-Ton</button><button data-bg="karo">Karo</button><button data-bg="schwarz">Schwarz</button>
+      <label style="min-width:0; margin-left:12px"><input type="checkbox" id="raster"> Messlinien</label>
+    </div>
+    <div class="meldung" id="log"></div>
+  </section>
+</main>
+
+<script type="module">
+const ORDNER = ['angebot', 'bauchbinde', 'abspann']
+const gewaehlt = ORDNER.includes(new URLSearchParams(location.search).get('grafik'))
+  ? new URLSearchParams(location.search).get('grafik') : 'bauchbinde'
+document.querySelectorAll('header a').forEach(a => a.classList.toggle('aktiv', a.dataset.g === gewaehlt))
+
+const status = document.getElementById('status')
+const log = document.getElementById('log')
+const melde = (was, r) => { log.textContent = `${was} → ${r ? `${r.statusCode} ${r.statusMessage || ''}` : 'ok'}` }
+
+// Manifest holen, Felder daraus bauen, Modul laden
+const manifest = await (await fetch(`/ograf/v1/graphics`)).json()
+  .then(d => d.graphics.find(g => g.id.endsWith('.' + gewaehlt)))
+  .then(g => fetch(`/ograf/v1/graphics/${encodeURIComponent(g.id)}`)).then(r => r.json())
+const m = manifest.manifest
+document.getElementById('titel').textContent = m.name
+
+const eigenschaften = Object.entries(m.schema.properties).sort((a, b) => (a[1].order || 0) - (b[1].order || 0))
+document.getElementById('felder').innerHTML = eigenschaften.map(([k, v]) =>
+  `<div class="zeile"><label for="f-${k}">${v.title || k}</label>
+     <input type="text" id="f-${k}" data-k="${k}" value="${(v.default || '').replace(/"/g, '&quot;')}"></div>`).join('')
+const daten = () => Object.fromEntries([...document.querySelectorAll('#felder input')].map(i => [i.dataset.k, i.value]))
+
+const Grafik = (await import(`/grafiken/${gewaehlt}/graphic.mjs`)).default
+const tag = `vorschau-${gewaehlt}`
+customElements.define(tag, Grafik)
+const el = document.createElement(tag)
+document.getElementById('halter').replaceWith(el)
+
+const bereit = el.load({ data: daten(), renderType: 'realtime', renderCharacteristics: {} })
+  .then(r => { status.textContent = `geladen (${r.statusCode})` })
+
+document.getElementById('b-ein').onclick = async () => {
+  await bereit
+  await el.updateAction({ data: daten(), skipAnimation: true })
+  melde('playAction', await el.playAction({ skipAnimation: document.getElementById('skip').checked }))
+}
+document.getElementById('b-aus').onclick = async () =>
+  melde('stopAction', await el.stopAction({ skipAnimation: document.getElementById('skip').checked }))
+document.getElementById('b-update').onclick = async () =>
+  melde('updateAction', await el.updateAction({ data: daten(), skipAnimation: document.getElementById('skip').checked }))
+
+const buehne = document.getElementById('buehne')
+document.querySelectorAll('[data-bg]').forEach(b => {
+  b.onclick = () => { buehne.className = `buehne ${b.dataset.bg} ${document.getElementById('raster').checked ? 'mit-raster' : ''}`.trim() }
+})
+document.getElementById('raster').onchange = e => buehne.classList.toggle('mit-raster', e.target.checked)
+window.__grafik = el
+</script>
+</body>
+</html>

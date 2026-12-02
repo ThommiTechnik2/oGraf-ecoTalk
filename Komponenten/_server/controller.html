@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller – ecoTalk Bauchbinden</title>
+<!--
+  Web-App zur Steuerung der Bauchbinden. Die Tasten links entsprechen 1:1 dem Stream Deck XL (8x4),
+  damit beide Bedienungen gleich aussehen. Alle Befehle gehen an /controller/api/… – dieselben, die
+  das Stream Deck unter /sd/… aufruft.
+-->
+<style>
+  :root { --bg: #15181c; --panel: #1f2328; --taste: #2b3037; --taste-hover: #353b43; --text: #e8eaed;
+          --leise: #9aa0a6; --gewaehlt: #2a78be; --onair: #d0213c; --ok: #3a9d5d; --warn: #b7791f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: var(--panel);
+           border-bottom: 1px solid #000; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  .badge { padding: 3px 10px; border-radius: 4px; font-size: 13px; font-weight: 600; background: var(--taste); }
+  .badge.onair { background: var(--onair); } .badge.ok { background: var(--ok); } .badge.warn { background: var(--warn); }
+  main { display: grid; grid-template-columns: minmax(620px, 820px) 1fr; gap: 20px; padding: 20px; align-items: start; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  .deck { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; background: #0b0c0e;
+          padding: 14px; border-radius: 14px; }
+  .taste { aspect-ratio: 1; border: 0; border-radius: 10px; background: var(--taste); color: var(--text);
+           cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           gap: 3px; padding: 6px; user-select: none; transition: background .1s, transform .05s;
+           overflow: hidden; text-align: center; font: inherit; }
+  .taste:hover { background: var(--taste-hover); }
+  .taste:active { transform: scale(0.96); }
+  .taste .z1 { font-size: 13px; font-weight: 700; line-height: 1.15; hyphens: auto; overflow-wrap: anywhere; }
+  .taste .z2 { font-size: 9.5px; color: var(--leise); line-height: 1.15; max-height: 3.5em; overflow: hidden; }
+  .taste.leer { background: #191c20; cursor: default; }
+  .taste.gewaehlt { background: var(--gewaehlt); } .taste.gewaehlt .z2 { color: #dbe8f5; }
+  .taste.onair { background: var(--onair); } .taste.onair .z2 { color: #ffd9de; }
+  .taste.befehl { font-size: 12.5px; font-weight: 700; letter-spacing: .03em; }
+  .taste.befehl small { font-size: 10px; font-weight: 500; color: var(--leise); }
+  .taste.ein { background: #2f5d3e; } .taste.aus { background: #6b2430; } .taste.leeren { background: #3d3d3d; color: #ccc; }
+  .taste.auto.an { background: #8a5a12; }
+  .taste:disabled { opacity: .35; cursor: default; }
+  section { background: var(--panel); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  section h2 { margin: 0 0 10px; font-size: 13px; color: var(--leise); font-weight: 600;
+               text-transform: uppercase; letter-spacing: .06em; }
+  .zeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .zeile:last-child { margin-bottom: 0; }
+  select, input[type=text] { background: #121417; color: var(--text); border: 1px solid #3a4048;
+                             border-radius: 6px; padding: 6px 8px; font: inherit; }
+  input[type=text] { flex: 1; min-width: 200px; }
+  button.klein { background: var(--taste); color: var(--text); border: 0; border-radius: 6px;
+                 padding: 7px 12px; font: inherit; cursor: pointer; }
+  button.klein:hover { background: var(--taste-hover); } button.klein.ein { background: #2f5d3e; }
+  .liste { max-height: 420px; overflow: auto; border-radius: 6px; background: #181b1f; }
+  .eintrag { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; padding: 7px 10px;
+             border-bottom: 1px solid #2c3137; cursor: pointer; }
+  .eintrag:hover { background: #242a31; }
+  .eintrag.gewaehlt { background: rgba(42,120,190,.30); }
+  .eintrag.onair { background: rgba(208,33,60,.35); }
+  .eintrag .nr { color: var(--leise); font-variant-numeric: tabular-nums; }
+  .eintrag .z2 { color: var(--leise); font-size: 13px; }
+  .eintrag .kat { color: var(--leise); font-size: 12px; }
+  .bb { position: relative; width: 100%; aspect-ratio: 16/9; background: #c5a98c; border-radius: 8px; overflow: hidden; }
+  .bb > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .bb iframe { width: 1920px; height: 1080px; inset: auto; left: 0; top: 0; transform-origin: 0 0; }
+  .meldung { margin-top: 10px; color: #f6c26b; min-height: 1.4em; font-size: 13px; }
+  .hilfe { color: var(--leise); font-size: 12px; margin-top: 12px; }
+  kbd { background: var(--taste); border-radius: 3px; padding: 0 5px; font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ecoTalk · Bauchbinden</h1>
+  <span id="b-sendung" class="badge">aus</span>
+  <span id="b-auto" class="badge" hidden></span>
+  <span id="b-renderer" class="badge">Renderer?</span>
+  <span id="b-caspar" class="badge" hidden></span>
+  <span style="flex:1"></span>
+  <button class="klein" id="caspar-neu" hidden>CasparCG neu laden</button>
+</header>
+<main>
+  <div>
+    <div class="deck" id="deck"></div>
+    <div class="hilfe">Die Tasten entsprechen 1:1 dem Stream Deck XL (8×4): Reihen 1–3 sind 24 Einträge der Liste
+      (Seite <span id="seite-info">1/1</span>), Reihe 4 die Befehle. Einen Eintrag antippen wählt ihn aus; ist eine
+      Bauchbinde auf Sendung, wird direkt gewechselt.<br>
+      Tastatur: <kbd>Enter</kbd> Ein · <kbd>Esc</kbd> Aus · <kbd>↑</kbd><kbd>↓</kbd> Auswahl ·
+      <kbd>Leertaste</kbd> Ein und nächste wählen.</div>
+    <section style="margin-top:16px">
+      <h2>Vorschau der Auswahl</h2>
+      <div class="bb" id="vorschau"></div>
+      <label class="hilfe"><input type="checkbox" id="live"> Stattdessen die Renderer-Seite live
+        (zweite Seite, die dieselben Befehle ausführt wie CasparCG)</label>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Gästeliste</h2>
+      <div class="zeile">
+        <label>Kategorie <select id="kategorie"><option value="">alle</option></select></label>
+        <button class="klein" id="neu-laden">Liste neu laden</button>
+      </div>
+      <div class="liste" id="liste"></div>
+      <div class="meldung" id="meldung"></div>
+    </section>
+    <section>
+      <h2>Freitext</h2>
+      <div class="zeile"><input type="text" id="f1" placeholder="Zeile 1 (Name)"></div>
+      <div class="zeile"><input type="text" id="f2" placeholder="Zeile 2 (Funktion, optional)"></div>
+      <div class="zeile">
+        <button class="klein" id="f-waehlen">Auswählen</button>
+        <button class="klein ein" id="f-ein">Direkt EIN</button>
+        <span class="hilfe" style="margin:0">Für Spontanes, das nicht in der Liste steht.</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+// Vorschau: je Typ die passende Grafik, erst geladen wenn sie zum ersten Mal gebraucht wird
+const TYPEN = { angebot: 'angebot', name: 'bauchbinde', gast: 'bauchbinde', abspann: 'abspann' }
+const vorschauen = new Map()
+async function vorschauFuer (typ) {
+  const ordner = TYPEN[typ] || TYPEN.gast
+  if (!vorschauen.has(ordner)) {
+    const p = (async () => {
+      const Grafik = (await import(`/grafiken/${ordner}/graphic.mjs`)).default
+      const tag = `vorschau-${ordner}`
+      if (!customElements.get(tag)) customElements.define(tag, Grafik)
+      const el = document.createElement(tag)
+      el.style.cssText = 'position:absolute; inset:0; display:none'
+      document.getElementById('vorschau').appendChild(el)
+      await el.load({ data: {}, renderType: 'realtime', renderCharacteristics: {} })
+      return el
+    })()
+    vorschauen.set(ordner, p)
+  }
+  return vorschauen.get(ordner)
+}
+
+const BEFEHLE = [
+  ['seite/vor', 'SEITE ▶'], ['vorherige', '▲ VORH.'], ['naechste', '▼ NÄCHSTE'], ['ein', 'EIN'],
+  ['aus', 'AUS'], ['ein-weiter', 'EIN +▼'], ['auto/zyklus', 'AUTO-AUS'], ['leeren', 'LEEREN']]
+const deck = document.getElementById('deck')
+let z = null
+
+for (let i = 1; i <= 24; i++) {
+  const b = document.createElement('button')
+  b.className = 'taste slot leer'; b.dataset.slot = i
+  b.innerHTML = '<span class="z1"></span><span class="z2"></span>'
+  b.onclick = () => { if (!b.classList.contains('leer')) befehl(`slot/${i}`) }
+  deck.appendChild(b)
+}
+BEFEHLE.forEach(([cmd, text]) => {
+  const b = document.createElement('button')
+  b.className = `taste befehl ${cmd.split('/')[0]}`; b.dataset.befehl = cmd
+  b.innerHTML = `${text}<small></small>`
+  b.onclick = () => befehl(cmd)
+  deck.appendChild(b)
+})
+
+async function befehl (cmd, body) {
+  try {
+    const r = await fetch(`/controller/api/${cmd}`, { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+    const d = await r.json()
+    if (!r.ok) { meldung(d.title || 'Fehler'); await laden(); return }
+    zeigen(d)
+  } catch (e) { meldung(String(e)) }
+}
+function meldung (t) { document.getElementById('meldung').textContent = t || '' }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+
+function zeigen (d) {
+  z = d
+  const onairId = d.auf_sendung && d.eintrag_auf_sendung ? d.eintrag_auf_sendung.id : null
+  // Deck
+  document.querySelectorAll('.taste.slot').forEach(b => {
+    const s = d.slots[Number(b.dataset.slot) - 1]
+    b.classList.toggle('leer', !s)
+    b.querySelector('.z1').textContent = s ? s.zeile1 : ''
+    b.querySelector('.z2').textContent = s ? s.zeile2 : ''
+    const e = s ? d.liste[s.position] : null
+    b.classList.toggle('onair', !!e && e.id === onairId)
+    b.classList.toggle('gewaehlt', !!s && !d.frei && d.index === s.position && !(e && e.id === onairId))
+  })
+  const auto = document.querySelector('[data-befehl="auto/zyklus"]')
+  auto.classList.toggle('an', d.auto_aus > 0)
+  auto.querySelector('small').textContent = d.auto_aus ? `${d.auto_aus} s` : 'aus'
+  document.querySelector('[data-befehl="seite/vor"] small').textContent = `${d.seite + 1}/${d.seiten}`
+  document.querySelector('[data-befehl=aus]').disabled = !d.auf_sendung
+  document.querySelector('[data-befehl=ein]').disabled = !d.auswahl
+  document.getElementById('seite-info').textContent = `${d.seite + 1}/${d.seiten}`
+  // Kopf
+  const bs = document.getElementById('b-sendung')
+  bs.textContent = d.auf_sendung ? `ON AIR ${d.eintrag_auf_sendung.zeile1}` : 'aus'
+  bs.className = `badge ${d.auf_sendung ? 'onair' : ''}`
+  const ba = document.getElementById('b-auto')
+  ba.hidden = !(d.auf_sendung && d.auto_aus_rest !== null)
+  ba.textContent = `Auto-Aus ${Math.ceil(d.auto_aus_rest || 0)} s`; ba.className = 'badge warn'
+  const br = document.getElementById('b-renderer')
+  br.textContent = d.renderer_verbunden ? 'Renderer verbunden' : 'kein Renderer'
+  br.className = `badge ${d.renderer_verbunden ? 'ok' : 'warn'}`
+  const bc = document.getElementById('b-caspar')
+  bc.hidden = !d.casparcg.aktiv
+  document.getElementById('caspar-neu').hidden = !d.casparcg.aktiv
+  if (d.casparcg.aktiv) {
+    const gut = d.casparcg.verbunden && d.casparcg.seite_verbunden
+    bc.textContent = gut ? `CasparCG ${d.casparcg.kanal}` : (d.casparcg.meldung || 'CasparCG?')
+    bc.className = `badge ${gut ? 'ok' : 'warn'}`
+  }
+  // Kategorien
+  const kat = document.getElementById('kategorie')
+  const katHtml = '<option value="">alle</option>' + d.kategorien.map(k => `<option>${esc(k)}</option>`).join('')
+  if (kat.dataset.html !== katHtml) { kat.innerHTML = katHtml; kat.dataset.html = katHtml }
+  if (document.activeElement !== kat) kat.value = d.kategorie || ''
+  // Liste
+  const liste = document.getElementById('liste')
+  const html = d.liste.map((e, i) => `<div class="eintrag ${e.id === onairId ? 'onair' : (!d.frei && d.index === i ? 'gewaehlt' : '')}" data-i="${i}">
+      <span class="nr">${i + 1}</span><span><div>${esc(e.zeile1)}</div><div class="z2">${esc(e.zeile2)}</div></span>
+      <span class="kat">${esc(e.kategorie)}</span></div>`).join('')
+  if (liste.dataset.html !== html) { liste.innerHTML = html; liste.dataset.html = html }
+  // Vorschau
+  musterSetzen(d.auswahl)
+  meldung(d.meldung)
+}
+
+document.getElementById('liste').addEventListener('click', e => {
+  const el = e.target.closest('.eintrag'); if (el) befehl(`waehle/${el.dataset.i}`)
+})
+document.getElementById('liste').addEventListener('dblclick', e => {
+  const el = e.target.closest('.eintrag'); if (el) befehl(`waehle/${el.dataset.i}?ein=1`)
+})
+document.getElementById('kategorie').onchange = e => befehl('kategorie', { kategorie: e.target.value })
+document.getElementById('neu-laden').onclick = () => befehl('liste')
+document.getElementById('caspar-neu').onclick = async () => {
+  // Antwortet mit dem CasparCG-Zustand, nicht mit dem Controller-Zustand – danach normal nachladen
+  try { await fetch('/controller/api/caspar/neu', { method: 'POST' }) } catch (e) { meldung(String(e)) }
+  laden()
+}
+const frei = ein => befehl('frei', { zeile1: document.getElementById('f1').value,
+  zeile2: document.getElementById('f2').value, ein: ein ? '1' : '0' })
+document.getElementById('f-waehlen').onclick = () => frei(false)
+document.getElementById('f-ein').onclick = () => frei(true)
+
+async function laden () {
+  try { zeigen(await (await fetch('/controller/api/zustand')).json()) }
+  catch (e) { meldung('Grafik-Server nicht erreichbar') }
+}
+setInterval(laden, 1000)
+laden()
+
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'SELECT'].includes(e.target.tagName)) return
+  if (e.key === 'Enter') befehl('ein')
+  else if (e.key === 'Escape') befehl('aus')
+  else if (e.key === 'ArrowDown') { e.preventDefault(); befehl('naechste') }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); befehl('vorherige') }
+  else if (e.key === ' ') { e.preventDefault(); befehl('ein-weiter') }
+})
+
+// --- Vorschau: die echte Grafik der Auswahl, oder die Renderer-Seite live ---
+let zuletzt = null
+let sichtbar = null
+async function musterSetzen (a) {
+  if (document.getElementById('live').checked) return
+  const schluessel = a ? `${a.typ}|${JSON.stringify(a.daten || {})}|${a.zeile1}|${a.zeile2}` : ''
+  if (schluessel === zuletzt) return
+  zuletzt = schluessel
+  if (sichtbar) { await sichtbar.stopAction({ skipAnimation: true }); sichtbar.style.display = 'none' }
+  if (!a) { sichtbar = null; return }
+  const el = await vorschauFuer(a.typ)
+  el.style.display = ''
+  sichtbar = el
+  await el.updateAction({ data: vorschauDaten(a), skipAnimation: true })
+  await el.playAction({ skipAnimation: true })
+}
+
+// Dieselbe Zuordnung wie im Grafik-Server: jede Grafik hat eigene Feldnamen
+function vorschauDaten (a) {
+  if (a.typ === 'angebot') return {}
+  if (a.typ === 'name') return { zeile1: a.zeile1, zeile2: '' }
+  if (a.typ === 'abspann') return a.daten || {}
+  return { zeile1: a.zeile1, zeile2: a.zeile2 }
+}
+const kasten = document.getElementById('vorschau')
+document.getElementById('live').onchange = e => {
+  if (sichtbar) sichtbar.style.display = e.target.checked ? 'none' : ''
+  const alt = kasten.querySelector('iframe'); if (alt) alt.remove()
+  if (e.target.checked) {
+    kasten.insertAdjacentHTML('beforeend', '<iframe src="/renderer?quelle=vorschau&hintergrund=%23c5a98c"></iframe>')
+    skalieren()
+  } else { zuletzt = null; musterSetzen(z && z.auswahl) }
+}
+function skalieren () {
+  const fr = kasten.querySelector('iframe')
+  if (fr) fr.style.transform = `scale(${kasten.clientWidth / 1920})`
+}
+window.addEventListener('resize', skalieren)
+</script>
+</body>
+</html>

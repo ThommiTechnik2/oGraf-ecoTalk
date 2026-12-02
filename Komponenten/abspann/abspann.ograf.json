@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ograf.ebu.io/v1/specification/json-schemas/graphics/schema.json",
+  "id": "io.github.thommitechnik2.ecotalk.abspann",
+  "version": "1.0",
+  "name": "ecoTalk – Abspann",
+  "description": "Roter Balken über die volle Bildbreite mit dem eco-talk-Logo. Karte 1 nennt Leitung, Redaktion und Regie (Rolle mager, Name fett), nach 2,6 s rollt Karte 2 mit © SRF, Sendungsdatum und URL nach. Karte 2 bleibt stehen, bis ausgeblendet wird. playAction antwortet schon, sobald der Balken steht – die Rolle hält die Antwort nicht auf.",
+  "author": {
+    "name": "ecoTalk"
+  },
+  "main": "graphic.mjs",
+  "supportsRealTime": true,
+  "supportsNonRealTime": false,
+  "stepCount": 1,
+  "renderRequirements": [
+    {
+      "resolution": { "width": { "ideal": 1920 }, "height": { "ideal": 1080 } },
+      "frameRate": { "ideal": 50 }
+    }
+  ],
+  "actionDurations": [
+    { "type": "playAction", "duration": 530 },
+    { "type": "stopAction", "duration": 530 }
+  ],
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "leitung": {
+        "type": "string",
+        "title": "Leitung",
+        "description": "Leer: die Gruppe fällt weg.",
+        "gddType": "single-line",
+        "order": 1,
+        "default": "Matthias Pfander"
+      },
+      "redaktion": {
+        "type": "string",
+        "title": "Redaktion",
+        "description": "Leer: die Gruppe fällt weg.",
+        "gddType": "single-line",
+        "order": 2,
+        "default": "Stefan Frühauf"
+      },
+      "regie": {
+        "type": "string",
+        "title": "Regie",
+        "description": "Leer: die Gruppe fällt weg.",
+        "gddType": "single-line",
+        "order": 3,
+        "default": "Omar Siegenthaler"
+      },
+      "datum": {
+        "type": "string",
+        "title": "Sendungsdatum",
+        "description": "Ausgeschrieben, z. B. «30. November 2026». Der Grafik-Server setzt das Datum aus Daten/gaeste.json oder, wenn dort keines steht, das heutige Datum ein.",
+        "gddType": "single-line",
+        "order": 4,
+        "default": "30. November 2026"
+      },
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "gddType": "single-line",
+        "order": 5,
+        "default": "srf.ch/ecotalk"
+      }
+    }
+  }
+}
