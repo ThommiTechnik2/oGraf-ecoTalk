@@ -93,7 +93,8 @@ Komponenten/
     grafik_server.py              oGraf-Server-API, Renderer, Controller, CasparCG-Wächter
     renderer.html  controller.html  vorschau.html
     pruef.html                    rendert eine Grafik allein, zum Nachmessen gegen die Referenz
-    casparcg/  companion/         Anleitungen
+    casparcg/                     CasparCG-Konfiguration und Anleitung
+    companion/                    ecoTalk.companionconfig, Erzeugerskript, Anleitung
 Daten/gaeste.json
 referenz/                         Bildschirmaufnahmen aus der Sendung (nicht im Repo)
 ```
@@ -144,4 +145,3 @@ gleich die zweite Karte.
   Taucht ein deutlich kürzerer Name auf, ist das der Wert zum Nachprüfen.
 - Das Ausblenden des Abspanns war in der Referenz nicht zu sehen (die Aufnahme bricht vorher
   ab); eingesetzt ist das Spiegelbild der Einblendung.
-- Für Companion liegt eine Anleitung bereit, aber noch keine fertige `.companionconfig`.

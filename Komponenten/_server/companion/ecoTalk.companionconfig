@@ -1,0 +1,2116 @@
+{
+	"version": 6,
+	"type": "full",
+	"companionBuild": null,
+	"instances": {
+		"vNbqEEbM8eQttjiQNV-0C": {
+			"label": "ecotalk",
+			"config": {
+				"prefix": "http://127.0.0.1:8797",
+				"rejectUnauthorized": true,
+				"insecureHTTPParser": false,
+				"proxyAddress": ""
+			},
+			"isFirstInit": false,
+			"lastUpgradeIndex": -1,
+			"instance_type": "generic-http",
+			"moduleId": "generic-http",
+			"moduleInstanceType": "connection",
+			"moduleVersionId": "3.1.0",
+			"updatePolicy": "stable",
+			"enabled": true,
+			"sortOrder": 0
+		}
+	},
+	"pages": {
+		"1": {
+			"id": "vtMzHNR0SUULcAA_gKYDy",
+			"name": "ecoTalk",
+			"controls": {
+				"0": {
+					"0": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot1)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "I2TW6JH6tJ7aYz7NxWpoi",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/1",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"1": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot2)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "Puj5FDZQlr25wy0OiW1Zj",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/2",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"2": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot3)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "oKHtAj1f94udnD8O0w2IN",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/3",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"3": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot4)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "YBaITfIdLYZ1jZSR2D5av",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/4",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"4": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot5)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "eRnzw1dnu5YAMGllhzpR9",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/5",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"5": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot6)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "QoTF9Qbe18-0MQfVyFvIx",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/6",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"6": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot7)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "BKCQV8oCBI4mJdUbUOnV6",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/7",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"7": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot8)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "ye9P3pFIEH9FzHZfJrBni",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/8",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					}
+				},
+				"1": {
+					"0": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot9)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "KpdY8txzLkm30fde4bhIl",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/9",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"1": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot10)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "Xysv24id0gQjuy4f6GlD6",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/10",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"2": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot11)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "f9JHEobhT3fWJHYDkJYPS",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/11",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"3": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot12)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "8-LYf2ABKqodlVhupNKQW",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/12",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"4": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot13)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "FcJboOm0ue7Tj_dl1upSA",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/13",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"5": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot14)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "EhHwFBC-ZhDXDEqYURMp3",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/14",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"6": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot15)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "_5BW-i78IYgG_GFLzE67p",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/15",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"7": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot16)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "0T_BHVS718dyYXCbOOCDY",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/16",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					}
+				},
+				"2": {
+					"0": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot17)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "t-ouexiCAbZVW6gD4hXsr",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/17",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"1": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot18)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "p6K_gaV240ElgLWdExPMJ",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/18",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"2": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot19)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "zTzNc3icPatpvNATkJEMh",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/19",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"3": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot20)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "2whjcxJgjSBCjfJMAKih9",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/20",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"4": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot21)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "YeVaMl3yGPJSDJ7nBPGLu",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/21",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"5": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot22)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "T35ItaJuXPpUi6DPvldcP",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/22",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"6": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot23)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "-w5GsIzSmL4dujeBSRah_",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/23",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"7": {
+						"type": "button",
+						"style": {
+							"text": "$(internal:custom_et_slot24)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "GLV6K0F_w0Plsx-YTXzOB",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/slot/24",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					}
+				},
+				"3": {
+					"0": {
+						"type": "button",
+						"style": {
+							"text": "SEITE\n▶",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 867174,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "n-ZyEG98le8k3hRnogPFt",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/seite/vor",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"1": {
+						"type": "button",
+						"style": {
+							"text": "▲\nVORH.",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "-gUHLBw3Tay7Z2NwsAK4u",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/vorherige",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"2": {
+						"type": "button",
+						"style": {
+							"text": "▼\nNÄCHST.",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1973790,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "TEWDwDleeVZaTB1OFSBxl",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/naechste",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"3": {
+						"type": "button",
+						"style": {
+							"text": "EIN\n+ ▼",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1793568,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "ca_JF_W3Ybbvq4rmBgMo5",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/ein-weiter",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"4": {
+						"type": "button",
+						"style": {
+							"text": "EIN\n$(internal:custom_et_status)",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 1793568,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [
+							{
+								"id": "4L2oXrW8wSzJ88z2QCkmJ",
+								"type": "variable_value",
+								"instance_id": "internal",
+								"options": {
+									"variable": "internal:custom_et_onair",
+									"op": "eq",
+									"value": "ON AIR"
+								},
+								"style": {
+									"bgcolor": 12653087,
+									"color": 16777215
+								},
+								"isInverted": false,
+								"disabled": false
+							}
+						],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "KR9CsyktxouxM6QVTVprM",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/ein",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"5": {
+						"type": "button",
+						"style": {
+							"text": "AUS",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 0,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "2VmluUfEKm1rPh8wVmTef",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/aus",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"6": {
+						"type": "button",
+						"style": {
+							"text": "AUTO\nAUS",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 8018944,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "ioJWUlIT6AzhKJTAwJwPR",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/auto/zyklus",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					},
+					"7": {
+						"type": "button",
+						"style": {
+							"text": "CASPAR\nNEU",
+							"size": "14",
+							"alignment": "center:center",
+							"pngalignment": "center:center",
+							"color": 16777215,
+							"bgcolor": 7341594,
+							"show_topbar": "default",
+							"png64": null
+						},
+						"options": {
+							"relativeDelay": false,
+							"stepAutoProgress": true,
+							"rotaryActions": false
+						},
+						"feedbacks": [],
+						"steps": {
+							"0": {
+								"action_sets": {
+									"down": [
+										{
+											"id": "x3WWnVZ5bx3xzea3vP-er",
+											"instance": "vNbqEEbM8eQttjiQNV-0C",
+											"action": "get",
+											"options": {
+												"url": "/sd/caspar/neu",
+												"header": "",
+												"jsonResultDataVariable": "",
+												"result_stringify": true,
+												"statusCodeVariable": ""
+											},
+											"delay": 0,
+											"disabled": false
+										}
+									],
+									"up": [],
+									"rotate_left": [],
+									"rotate_right": []
+								},
+								"options": {
+									"runWhileHeld": []
+								}
+							}
+						}
+					}
+				}
+			},
+			"gridSize": {
+				"minColumn": 0,
+				"maxColumn": 7,
+				"minRow": 0,
+				"maxRow": 3
+			}
+		}
+	},
+	"triggers": {
+		"mmZzDSbdZcd55LKmPoLic": {
+			"type": "trigger",
+			"options": {
+				"name": "ecoTalk – Beschriftungen nachlesen",
+				"enabled": true,
+				"sortOrder": 0,
+				"relativeDelay": false
+			},
+			"action_sets": {
+				"0": [
+					{
+						"id": "JgpFx2l9kau_89s_4sWxM",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/1",
+							"header": "",
+							"jsonResultDataVariable": "et_slot1",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "nF2lKeoPIPc8WGzMrk4bv",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/2",
+							"header": "",
+							"jsonResultDataVariable": "et_slot2",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "wuYpxKbqDeKiS7oG7F4VE",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/3",
+							"header": "",
+							"jsonResultDataVariable": "et_slot3",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "jd4-z7c_kkaVJYcX0n558",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/4",
+							"header": "",
+							"jsonResultDataVariable": "et_slot4",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "VIbBoh2bompjPBDqpF-DA",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/5",
+							"header": "",
+							"jsonResultDataVariable": "et_slot5",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "RJGQOJWIWoBV0n-4hDcmo",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/6",
+							"header": "",
+							"jsonResultDataVariable": "et_slot6",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "5rq7_lqYoqxFuqYyuHKzx",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/7",
+							"header": "",
+							"jsonResultDataVariable": "et_slot7",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "ZxQL9h47QHd-If5xBm-_N",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/8",
+							"header": "",
+							"jsonResultDataVariable": "et_slot8",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "Lfc0iz7yqW6x4hJm5RWCO",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/9",
+							"header": "",
+							"jsonResultDataVariable": "et_slot9",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "rW7AjSR8-8guHydh1yRX7",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/10",
+							"header": "",
+							"jsonResultDataVariable": "et_slot10",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "a8SRajPG8opcjna3AqyW8",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/11",
+							"header": "",
+							"jsonResultDataVariable": "et_slot11",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "pCoN2uosToSCWsu6X6KrW",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/12",
+							"header": "",
+							"jsonResultDataVariable": "et_slot12",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "9WBbjRogDHiZyPt3VC-Oa",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/13",
+							"header": "",
+							"jsonResultDataVariable": "et_slot13",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "jvWwzc723lr1mOJEryCgI",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/14",
+							"header": "",
+							"jsonResultDataVariable": "et_slot14",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "ze1MM31OccPa1Nig7neir",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/15",
+							"header": "",
+							"jsonResultDataVariable": "et_slot15",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "QkEvRcG6eRKCtL-XmlX0I",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/16",
+							"header": "",
+							"jsonResultDataVariable": "et_slot16",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "NpVNyY2N1b_3G0N5Qatey",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/17",
+							"header": "",
+							"jsonResultDataVariable": "et_slot17",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "cZdotUQI0Za45bR4ELVoT",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/18",
+							"header": "",
+							"jsonResultDataVariable": "et_slot18",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "alWDNxbslHVDIYPpluOUK",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/19",
+							"header": "",
+							"jsonResultDataVariable": "et_slot19",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "w3LvPuhAqt-UUe9HVRuHj",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/20",
+							"header": "",
+							"jsonResultDataVariable": "et_slot20",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "UMVmHhgW_TMgzMw2QnZ5F",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/21",
+							"header": "",
+							"jsonResultDataVariable": "et_slot21",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "VzIqHacT2a0vbi0k7_Sy0",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/22",
+							"header": "",
+							"jsonResultDataVariable": "et_slot22",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "fdAxY8Di5Z29LuC-4h_iP",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/23",
+							"header": "",
+							"jsonResultDataVariable": "et_slot23",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "Iqq626V49me7nuTsfUKG2",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/slottext/24",
+							"header": "",
+							"jsonResultDataVariable": "et_slot24",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "5NxyneeQM2AF_T0RIo6kH",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/status?format=text",
+							"header": "",
+							"jsonResultDataVariable": "et_status",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					},
+					{
+						"id": "5M045lTqbGaAY4XFLFy5Z",
+						"instance": "vNbqEEbM8eQttjiQNV-0C",
+						"action": "get",
+						"options": {
+							"url": "/sd/onair",
+							"header": "",
+							"jsonResultDataVariable": "et_onair",
+							"result_stringify": true,
+							"statusCodeVariable": ""
+						},
+						"delay": 0,
+						"disabled": false
+					}
+				]
+			},
+			"condition": [],
+			"events": [
+				{
+					"id": "OTSQAytBp0VfPVCJOVsxU",
+					"type": "interval",
+					"enabled": true,
+					"options": {
+						"seconds": 1
+					}
+				}
+			]
+		}
+	},
+	"custom_variables": {
+		"et_slot1": {
+			"description": "Beschriftung von Platz 1",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 0
+		},
+		"et_slot2": {
+			"description": "Beschriftung von Platz 2",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 1
+		},
+		"et_slot3": {
+			"description": "Beschriftung von Platz 3",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 2
+		},
+		"et_slot4": {
+			"description": "Beschriftung von Platz 4",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 3
+		},
+		"et_slot5": {
+			"description": "Beschriftung von Platz 5",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 4
+		},
+		"et_slot6": {
+			"description": "Beschriftung von Platz 6",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 5
+		},
+		"et_slot7": {
+			"description": "Beschriftung von Platz 7",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 6
+		},
+		"et_slot8": {
+			"description": "Beschriftung von Platz 8",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 7
+		},
+		"et_slot9": {
+			"description": "Beschriftung von Platz 9",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 8
+		},
+		"et_slot10": {
+			"description": "Beschriftung von Platz 10",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 9
+		},
+		"et_slot11": {
+			"description": "Beschriftung von Platz 11",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 10
+		},
+		"et_slot12": {
+			"description": "Beschriftung von Platz 12",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 11
+		},
+		"et_slot13": {
+			"description": "Beschriftung von Platz 13",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 12
+		},
+		"et_slot14": {
+			"description": "Beschriftung von Platz 14",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 13
+		},
+		"et_slot15": {
+			"description": "Beschriftung von Platz 15",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 14
+		},
+		"et_slot16": {
+			"description": "Beschriftung von Platz 16",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 15
+		},
+		"et_slot17": {
+			"description": "Beschriftung von Platz 17",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 16
+		},
+		"et_slot18": {
+			"description": "Beschriftung von Platz 18",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 17
+		},
+		"et_slot19": {
+			"description": "Beschriftung von Platz 19",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 18
+		},
+		"et_slot20": {
+			"description": "Beschriftung von Platz 20",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 19
+		},
+		"et_slot21": {
+			"description": "Beschriftung von Platz 21",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 20
+		},
+		"et_slot22": {
+			"description": "Beschriftung von Platz 22",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 21
+		},
+		"et_slot23": {
+			"description": "Beschriftung von Platz 23",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 22
+		},
+		"et_slot24": {
+			"description": "Beschriftung von Platz 24",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 23
+		},
+		"et_status": {
+			"description": "ON AIR / bereit und der Name dazu",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 24
+		},
+		"et_onair": {
+			"description": "nur «ON AIR» oder «bereit», für die Tastenfarbe",
+			"defaultValue": "",
+			"persistCurrentValue": false,
+			"sortOrder": 25
+		}
+	}
+}

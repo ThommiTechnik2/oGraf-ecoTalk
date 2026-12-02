@@ -870,10 +870,13 @@ class Handler(BaseHTTPRequestHandler):
             z = c.liste_laden(erzwingen=True)
         elif b == "leeren":
             z = c.leeren()
-        elif b in ("status", "zustand"):
+        elif b in ("status", "zustand", "onair"):
             z = c.zustand()
         else:
             raise ServerFehler(404, f"Unbekannter Befehl: {befehl}")
+        if b == "onair":
+            # Ein Wort, damit Companion es ohne Umweg mit «ON AIR» vergleichen kann
+            return self._text("ON AIR" if z["auf_sendung"] else "bereit")
         if b == "status" and query.get("format") == "text":
             e = z["eintrag_auf_sendung"] if z["auf_sendung"] else z["auswahl"]
             return self._text(f"{'ON AIR' if z['auf_sendung'] else 'bereit'}\n{(e or {}).get('zeile1', '-')}")
